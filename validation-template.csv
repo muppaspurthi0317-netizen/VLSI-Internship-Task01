@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,1,1,PASS,validation-results.png
+T02,Missing input,Rejected,Missing input,PASS,validation-results.png
+T03,Constraint violation,Rejected,Inputs must be binary,PASS,validation-results.png
