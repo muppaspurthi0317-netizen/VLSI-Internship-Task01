@@ -1,39 +1,58 @@
-# VLSI Design Internship – Task 01
-## Specify Logic
+# VLSI Design Internship – Task 01: Specify Logic
 
-### 1. Project Overview
-This project develops and validates a simple digital controller using a Boolean logic function.
+## Project Overview
+This project implements and validates a simulated digital controller using the supplied practice dataset.
 
-### 2. Input Parameters
-- reset
-- enable
-- input_a
-- input_b
+## Objective
+- Analyze the supplied input data.
+- Develop a complete truth table.
+- Derive the Boolean logic expression.
+- Implement the logic using Python.
+- Validate the output with test cases.
 
-### 3. Boolean Logic
-The output is:
+## Inputs
+- Reset
+- Enable
+- Input A
+- Input B
 
-Y = NOT(reset) AND enable AND input_a AND input_b
+## Boolean Expression
 
-### 4. Tools Used
-- Visual Studio Code
-- Python 3.13.0
-- CSV files
+`Y = NOT(Reset) AND Enable AND Input A AND Input B`
 
-### 5. Assumptions
+## Project Files
+
+All files are stored in the root directory of this GitHub repository.
+
+| File | Description |
+|---|---|
+| `practice-data.csv` | Supplied practice dataset |
+| `data-dictionary.csv` | Input field descriptions |
+| `truth-table.csv` | Complete 16-row truth table |
+| `validate.py` | Python logic and validation program |
+| `validation-template.csv` | Validation test records |
+| `validation-results.png` | Screenshot of validation results |
+| `project-report.md` | Detailed project report |
+
+## Validation
+Three test cases were performed:
+1. Normal input condition.
+2. Missing input validation.
+3. Invalid binary input validation.
+
+## Assumptions
 - All inputs are binary (0 or 1).
 - Reset is active-high.
-- Reset has priority over enable.
-- The truth table represents combinational logic.
-- Clock behavior and output registration are not specified in the supplied practice data.
+- The reset input forces the output to zero.
+- Clock behavior is not implemented in this simulation.
 
-### 6. Validation Tests
-1. Normal input: Expected output = 1.
-2. Missing input: Input is rejected.
-3. Invalid input: Non-binary value is rejected.
+## Limitations
+This is a software-based logic simulation. It does not represent a physically implemented hardware circuit or timing verification.
 
-### 7. Limitations
-The supplied practice data does not specify clock frequency, clock edge, or synchronous/asynchronous reset behavior.
+## Tools Used
+- Python 3.13
+- Visual Studio Code
+- GitHub
 
-### 8. Conclusion
-The Boolean logic was implemented in Python and three validation tests were executed successfully.
+## Conclusion
+The simulated digital controller was implemented using the inferred Boolean expression and tested with validation cases. The project includes the truth table, source code, validation evidence, and documentation.
