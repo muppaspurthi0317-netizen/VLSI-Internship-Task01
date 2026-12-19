@@ -1,45 +1,78 @@
-# VLSI Design Internship – Task 01
-## Project Report: Specify Logic
+# VLSI Design Internship – Task 01: Project Report
 
-### 1. Objective
-To identify and implement the Boolean logic of a simulated digital controller using the supplied synthetic practice data.
+## 1. Project Title
+Specify Logic – Simulated Digital Controller
 
-### 2. Input Data
-The project uses:
-- practice-data.csv
-- data-dictionary.csv
+## 2. Objective
+The objective is to analyze the supplied practice dataset, derive the digital controller logic, prepare a truth table, implement the logic in Python, and validate the results.
 
-The dataset contains 16 test records and four binary logic inputs.
+## 3. Input Parameters
+- Reset
+- Enable
+- Input A
+- Input B
 
-### 3. Logic Function
-The observed output relationship is:
+Each input is binary (0 or 1).
 
-Y = NOT(reset) AND enable AND input_a AND input_b
+## 4. Logic Derivation
+Based on the supplied practice dataset, the output is HIGH only when:
+- Reset = 0
+- Enable = 1
+- Input A = 1
+- Input B = 1
 
-### 4. Truth Table
-A truth table containing all 16 combinations of the four binary inputs was created and saved as `output/truth-table.csv`.
+The inferred Boolean expression is:
 
-### 5. Software Implementation
-Python 3.13.0 was used to implement the controller logic in `validation/validate.py`.
+`Y = NOT(Reset) AND Enable AND Input A AND Input B`
 
-### 6. Validation Results
-Three validation cases were executed:
+This expression is inferred from the supplied practice data, not from an independent hardware specification.
 
-| Test | Expected | Observed | Result |
+## 5. Truth Table
+The truth table contains all 16 possible combinations of the four binary inputs.
+
+The output is 1 only for the combination Reset = 0, Enable = 1, Input A = 1, Input B = 1. All other combinations produce 0.
+
+Refer to `truth-table.csv` in the repository root.
+
+## 6. Implementation
+The logic was implemented in Python using a controller function.
+
+The program checks:
+- Normal binary inputs.
+- Missing input values.
+- Invalid input values.
+
+Refer to `validate.py` in the repository root.
+
+## 7. Validation Results
+
+| Test | Expected Result | Observed Result | Status |
 |---|---|---|---|
 | Normal input | 1 | 1 | PASS |
 | Missing input | Rejected | Missing input | PASS |
 | Invalid input | Rejected | Inputs must be binary | PASS |
 
-### 7. Clock and Reset Assumptions
+Validation evidence is available in `validation-results.png`.
+
+## 8. Assumptions
 - Inputs are binary.
-- Reset is assumed to be active-high.
-- Reset takes priority over enable.
-- The Boolean truth table represents combinational logic.
-- Clock frequency and clock-edge behavior are not specified in the supplied data.
+- Reset is active-high.
+- Reset forces the output to zero.
+- This is a combinational software simulation.
+- No clock edge or timing behavior is implemented because these details were not specified in the supplied data.
 
-### 8. Limitations
-The supplied practice dataset does not define a clock frequency, clock edge, or whether reset is synchronous or asynchronous.
+## 9. Tools Used
+- Python 3.13
+- Visual Studio Code
+- GitHub
 
-### 9. Conclusion
-The Boolean relationship was implemented in Python. The truth table was prepared and three validation cases were executed successfully.
+## 10. Limitations
+- The project is a software simulation, not a physical hardware implementation.
+- No FPGA or ASIC implementation was performed.
+- Timing characteristics and clock behavior were not verified.
+- The Boolean expression is inferred from the practice dataset.
+
+## 11. Conclusion
+The simulated digital controller was successfully specified using the supplied dataset. A complete truth table was prepared, the Boolean expression was implemented in Python, and three validation cases were performed.
+
+The repository contains the source data, truth table, Python program, validation evidence, and project documentation.
